@@ -15,9 +15,9 @@ class BannerToExplore extends StatelessWidget {
       child: Stack(
         children: [
           Positioned(
-            top: 30,
-            left: 15,
-            
+            top: 32,
+            left: 20,
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -47,7 +47,6 @@ class BannerToExplore extends StatelessWidget {
                       color: Colors.black,
                     ),
                   ),
-                  
                 ),
               ],
             ),
@@ -57,8 +56,7 @@ class BannerToExplore extends StatelessWidget {
             bottom: 0,
             right: -20,
             child: Image.network(
-              "https://pngimg.com/d/chef_PNG190.png",
-              
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZQP9N1hTd2o-Ucd7I5QDLe4-Mupt6IXh4QSvd3f4wMg&s=10",
             ),
           ),
         ],
