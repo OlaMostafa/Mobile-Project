@@ -49,14 +49,24 @@ class FoodItemsDisplay extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      " . ",
+                      " ∙ ",
                       style: TextStyle(
                         fontWeight: FontWeight.w900,
                         color: Colors.grey,
                       ),
                     ),
+
                     Icon(Iconsax.clock, size: 16, color: Colors.grey),
                     const SizedBox(width: 5),
+
+                    Text(
+                      "${documentSnapshot['time']} Min",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    ),
                     
                   ],
                 ),

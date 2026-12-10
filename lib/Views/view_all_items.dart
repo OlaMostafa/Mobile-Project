@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:recipe_application/Widget/food_items_display.dart';
 
 class ViewAllItems extends StatefulWidget {
@@ -50,7 +51,7 @@ class _ViewAllItemsState extends State<ViewAllItems> {
                     physics: NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      childAspectRatio: 0.78,
+                      childAspectRatio: 0.72,
                     ),
                     itemBuilder: (context, index) {
                       final DocumentSnapshot documentSnapshot =
@@ -58,6 +59,22 @@ class _ViewAllItemsState extends State<ViewAllItems> {
                       return Column(
                         children: [
                           FoodItemsDisplay(documentSnapshot: documentSnapshot),
+                          Row(
+                            children: [
+                              Icon(Iconsax.star1, color: Colors.amberAccent),
+                              SizedBox(width: 5),
+                              Text(
+                                documentSnapshot['rate'],
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text("/5"),
+                              SizedBox(width: 5,),
+                              Text("${documentSnapshot['reviews'.toString()]} Reviews", 
+                              style: TextStyle(
+                                color: Colors.grey
+                              ),)
+                            ],
+                          ),
                         ],
                       );
                     },
