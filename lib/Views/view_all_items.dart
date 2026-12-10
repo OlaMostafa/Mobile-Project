@@ -67,7 +67,7 @@ class _ViewAllItemsState extends State<ViewAllItems> {
                                 documentSnapshot['rate'],
                                 style: TextStyle(fontWeight: FontWeight.bold),
                               ),
-                              Text("/5"),
+                              Text("/ 5"),
                               SizedBox(width: 5,),
                               Text("${documentSnapshot['reviews'.toString()]} Reviews", 
                               style: TextStyle(
