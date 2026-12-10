@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:recipe_application/Provider/favorite_provider.dart';
 
 class FoodItemsDisplay extends StatelessWidget {
   final DocumentSnapshot<Object?> documentSnapshot;
@@ -8,6 +9,7 @@ class FoodItemsDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final provider = FavoriteProvider.of(context);
     return GestureDetector(
       onTap: () {},
       child: Container(
@@ -49,33 +51,47 @@ class FoodItemsDisplay extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      " . ",
+                      " ∙ ",
                       style: TextStyle(
                         fontWeight: FontWeight.w900,
                         color: Colors.grey,
                       ),
                     ),
+
                     Icon(Iconsax.clock, size: 16, color: Colors.grey),
                     const SizedBox(width: 5),
-                    
+
+                    Text(
+                      "${documentSnapshot['time']} Min",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    ),
                   ],
                 ),
               ],
             ),
             //for vaforite button
+
             Positioned(
-              top: 5, right: 5,
+              top: 5,
+              right: 5,
               child: CircleAvatar(
                 radius: 18,
                 backgroundColor: Colors.white,
                 child: InkWell(
                   onTap: () {
-                    
-
+                    provider.toggleFavorite(documentSnapshot);
                   },
-                  child: const Icon(
-                    Iconsax.heart,
-                    color: Colors.black,
+                  child: Icon(
+                    provider.isExist(documentSnapshot)
+                        ? Iconsax.heart5
+                        : Iconsax.heart,
+                    color: provider.isExist(documentSnapshot)
+                        ? Colors.red
+                        : Colors.black,
                     size: 20,
                   ),
                 ),

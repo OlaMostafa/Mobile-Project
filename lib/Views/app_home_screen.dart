@@ -32,78 +32,80 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              headerPart(),
-              searchBar(),
-              BannerToExplore(),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Text(
-                  "Categories",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              //for category
-              selectedCategory(),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Quick & Easy",
-                    style: TextStyle(
-                      fontSize: 20,
-                      letterSpacing: 0.1,
-                      fontWeight: FontWeight.bold,
+                  headerPart(),
+                  searchBar(),
+                  BannerToExplore(),
+              
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Text(
+                      "Categories",
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const ViewAllItems()),
-                      );
-                    },
-                    child: Text(
-                      "view all",
-                      style: TextStyle(
-                        color: Color(0xFF4C9481),
-                        fontWeight: FontWeight.w600,
+              
+                  //for category
+                  selectedCategory(),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "Quick & Easy",
+                        style: TextStyle(
+                          fontSize: 20,
+                          letterSpacing: 0.1,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const ViewAllItems()),
+                          );
+                        },
+                        child: Text(
+                          "view all",
+                          style: TextStyle(
+                            color: Color(0xFF4C9481),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+              
+                  StreamBuilder(
+                    stream: selectedRecipes.snapshots(),
+                    builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {
+                      if (snapshot.hasData) {
+                        final List<DocumentSnapshot> recipes =
+                            snapshot.data?.docs ?? [];
+                        return Padding(
+                          padding: EdgeInsets.only(top: 5, left:5),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: recipes
+                                  .map((e) => FoodItemsDisplay(documentSnapshot: e))
+                                  .toList(),
+                            ),
+                          ),
+                        );
+                      }
+                      return const Center(child: CircularProgressIndicator());
+                    },
                   ),
                 ],
               ),
-
-              StreamBuilder(
-                stream: selectedRecipes.snapshots(),
-                builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {
-                  if (snapshot.hasData) {
-                    final List<DocumentSnapshot> recipes =
-                        snapshot.data?.docs ?? [];
-                    return Padding(
-                      padding: EdgeInsets.only(top: 5, left: 15),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: recipes
-                              .map((e) => FoodItemsDisplay(documentSnapshot: e))
-                              .toList(),
-                        ),
-                      ),
-                    );
-                  }
-                  return const Center(child: CircularProgressIndicator());
-                },
-              ),
-            ],
+            ),
           ),
         ),
-      ),
     );
   }
 
@@ -115,6 +117,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
+          
               children: List.generate(
                 streamSnapshot.data!.docs.length,
                 (index) => GestureDetector(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:recipe_application/Views/favorite_screen.dart';
 import 'package:recipe_application/views/app_home_screen.dart';
 
 class AppMainScreen extends StatefulWidget {
@@ -14,7 +15,8 @@ class _AppMainScreenState extends State<AppMainScreen> {
   @override
   void initState() {
     page = [
-      AppHomeScreen(),
+      const AppHomeScreen(),
+      const FavoriteScreen(),
       navBarPage(Iconsax.heart),
       navBarPage(Iconsax.home),
   
