@@ -38,7 +38,7 @@ class _ViewAllItemsState extends State<ViewAllItems> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.only(left: 15, right: 5),
+        padding: EdgeInsets.only(left: 14, right: 5),
         child: Column(
           children: [
             StreamBuilder(
@@ -67,7 +67,7 @@ class _ViewAllItemsState extends State<ViewAllItems> {
                                 documentSnapshot['rate'],
                                 style: TextStyle(fontWeight: FontWeight.bold),
                               ),
-                              Text("/ 5"),
+                              Text("/5"),
                               SizedBox(width: 5,),
                               Text("${documentSnapshot['reviews'.toString()]} Reviews", 
                               style: TextStyle(
