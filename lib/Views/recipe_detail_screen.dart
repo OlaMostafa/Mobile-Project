@@ -1,11 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:provider/provider.dart';
 import 'package:recipe_application/Provider/favorite_provider.dart';
-import 'package:recipe_application/Provider/quantity.dart';
-import 'package:recipe_application/Views/view_all_items.dart';
 
+import 'package:recipe_application/Views/view_all_items.dart';
 
 class RecipeDetailScreen extends StatefulWidget {
   final DocumentSnapshot<Object?> documentSnapshot;
@@ -17,20 +15,8 @@ class RecipeDetailScreen extends StatefulWidget {
 
 class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   @override
-  void initState(){
-
-   // initialize base inaredient amounts in the provider
-   List<double> baseAmounts = widget.documentSnapshot['ingredientsAmount']
-   .map<double>((amount) => double.parse(amount.toString()))
-   .toList();
-   Provider.of<QuantityProvider>(context, listen: false)
-      .setBaseIngredientAmounts(baseAmounts);
-    super.initState();
-  }
-
   Widget build(BuildContext context) {
     final provider = FavoriteProvider.of(context);
-    final quantityProvider = Provider.of<QuantityProvider>(context);
 
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -172,15 +158,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                             ),
                           ),
                           SizedBox(height: 10),
-                          Text(
-                            "How many servings?",
-                            style: TextStyle(fontSize: 14, color: Colors.grey),
-                          ),
                         ],
                       ),
                       Spacer(),
-
-                      
                     ],
                   ),
                   SizedBox(height: 10),
@@ -215,8 +195,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                           // ingreadients name
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: widget
-                                .documentSnapshot['ingredientsName']
+                            children: widget.documentSnapshot['ingredientsName']
                                 .map<Widget>(
                                   (ingredient) => SizedBox(
                                     height: 60,
@@ -225,35 +204,38 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                                         ingredient,
                                         style: TextStyle(
                                           fontSize: 16,
-                                          color: Colors.grey.shade400
+                                          color: Colors.grey.shade400,
                                         ),
                                       ),
                                     ),
-                                  )
+                                  ),
                                 )
                                 .toList(),
                           ),
                           Spacer(),
+
                           // ingredient amount
                           Column(
-                            
-                            children: quantityProvider.updateIngredientAmounts
-                                .map<Widget>((amount) => SizedBox(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: widget
+                                .documentSnapshot['ingredientsAmount']
+                                .map<Widget>(
+                                  (ingredient) => SizedBox(
                                     height: 60,
                                     child: Center(
                                       child: Text(
-                                        "${amount}gm",
+                                        ingredient.toString(),
                                         style: TextStyle(
                                           fontSize: 16,
-                                          color: Colors.grey.shade400
+                                          color: Colors.grey.shade400,
                                         ),
                                       ),
                                     ),
-                                  )
+                                  ),
                                 )
                                 .toList(),
                           ),
-                          SizedBox(height: 40 ,)
+                          SizedBox(height: 40),
                         ],
                       ),
                     ],

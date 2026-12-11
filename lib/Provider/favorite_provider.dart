@@ -12,16 +12,17 @@ class FavoriteProvider extends ChangeNotifier {
   }
 
   void toggleFavorite(DocumentSnapshot product) async {
-    String productId = product.id;
-    if (_favoriteIds.contains(productId)) {
-      _favoriteIds.remove(productId);
-      await _removeFavorite(productId);
-    } else {
-      _favoriteIds.add(productId);
-      await _addFavorite(productId);
-    }
+  String productId = product.id;
+  if (_favoriteIds.contains(productId)) {
+    _favoriteIds.remove(productId);
     notifyListeners();
+    await _removeFavorite(productId);
+  } else {
+    _favoriteIds.add(productId);
+    notifyListeners();
+    await _addFavorite(productId);
   }
+}
 
   //check if favorite
   bool isExist(DocumentSnapshot product) {

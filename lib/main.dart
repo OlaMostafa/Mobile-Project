@@ -2,7 +2,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:recipe_application/Provider/favorite_provider.dart';
-import 'package:recipe_application/Provider/quantity.dart';
 import 'package:recipe_application/Views/app_main_screen.dart';
 import 'firebase_options.dart';
 
@@ -22,9 +21,8 @@ class MyApp extends StatelessWidget {
       providers: [
         // for favourite provider
         ChangeNotifierProvider(create: (_) => FavoriteProvider()),
-        // for quantity provider
-        ChangeNotifierProvider(create: (_) => QuantityProvider()),
         ],
+        
       child: MaterialApp(
         title: 'Recipe App',
         debugShowCheckedModeBanner: false,

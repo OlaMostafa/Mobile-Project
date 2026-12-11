@@ -11,6 +11,26 @@ class FavoriteScreen extends StatefulWidget {
 }
 
 class _FavoriteScreenState extends State<FavoriteScreen> {
+  Future<bool> confirmDelete() async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Remove favorite?'),
+        content: const Text('This recipe will be removed from your favorites.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Remove', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+    return result ?? false; // tapping outside counts as Cancel
+  }
   @override
   Widget build(BuildContext context) {
     final provider = FavoriteProvider.of(context);
@@ -94,7 +114,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                     Row(
                                       children: [
                                         const Icon(
-                                          Iconsax.flash_11,
+                                          Iconsax.flash_1,
                                           size: 16,
                                           color: Colors.grey,
                                         ),
@@ -140,10 +160,11 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                           top: 50,
                           right: 35,
                           child: GestureDetector(
-                            onTap: () {
-                              setState(() {
+                           onTap: () async {
+                              final ok = await confirmDelete();
+                              if (ok) {
                                 provider.toggleFavorite(favoriteItem);
-                              });
+                              }
                             },
                             child: const Icon(
                               Icons.delete,
