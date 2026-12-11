@@ -53,7 +53,7 @@ class FoodItemsDisplay extends StatelessWidget {
                 SizedBox(height: 5),
                 Row(
                   children: [
-                    Icon(Iconsax.flash_1, size: 16, color: Colors.grey),
+                    Icon(Iconsax.flash_11, size: 16, color: Colors.grey),
                     Text(
                       "${documentSnapshot['cal']} Cal",
                       style: TextStyle(

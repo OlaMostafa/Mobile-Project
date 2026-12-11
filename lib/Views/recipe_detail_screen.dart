@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import 'package:recipe_application/Provider/favorite_provider.dart';
+import 'package:recipe_application/Provider/quantity.dart';
 import 'package:recipe_application/Views/view_all_items.dart';
+
 
 class RecipeDetailScreen extends StatefulWidget {
   final DocumentSnapshot<Object?> documentSnapshot;
@@ -15,11 +17,24 @@ class RecipeDetailScreen extends StatefulWidget {
 
 class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   @override
+  void initState(){
+
+   // initialize base inaredient amounts in the provider
+   List<double> baseAmounts = widget.documentSnapshot['ingredientsAmount']
+   .map<double>((amount) => double.parse(amount.toString()))
+   .toList();
+   Provider.of<QuantityProvider>(context, listen: false)
+      .setBaseIngredientAmounts(baseAmounts);
+    super.initState();
+  }
+
   Widget build(BuildContext context) {
-    final Provider = FavoriteProvider.of(context);
+    final provider = FavoriteProvider.of(context);
+    final quantityProvider = Provider.of<QuantityProvider>(context);
+
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: StartCookingAndFavoriteButton(Provider),
+      floatingActionButton: StartCookingAndFavoriteButton(provider),
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
@@ -27,44 +42,234 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             Stack(
               children: [
                 Hero(
-                  tag: widget.documentSnapshot['image'] ,
+                  tag: widget.documentSnapshot['image'],
                   child: Container(
-                    height: MediaQuery.of(context).size.height/2.1,
+                    height: MediaQuery.of(context).size.height / 2.1,
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         fit: BoxFit.cover,
-                        image: NetworkImage(
-                          widget.documentSnapshot['image'],
-                        ),
-                        ),
+                        image: NetworkImage(widget.documentSnapshot['image']),
+                      ),
                     ),
                   ),
                 ),
 
                 // for back button
                 Positioned(
-                  top: 40, left: 10, right: 10,
+                  top: 40,
+                  left: 10,
+                  right: 10,
                   child: Row(
                     children: [
-                      MyIconButton(icon: Icons.arrow_back_ios_new,
-                       pressed: (){
-                        Navigator.pop(context);
-                      } 
+                      MyIconButton(
+                        icon: Icons.arrow_back_ios_new,
+                        pressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: MediaQuery.of(context).size.width,
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            // for drag handel
+            Center(
+              child: Container(
+                width: 40,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.documentSnapshot['name'],
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 10),
+
+                  Row(
+                    children: [
+                      Icon(Iconsax.flash_11, size: 20, color: Colors.grey),
+                      Text(
+                        "${widget.documentSnapshot['cal']} Cal",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: Colors.grey,
+                        ),
+                      ),
+                      Text(
+                        " ∙ ",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: Colors.grey,
+                        ),
                       ),
 
+                      Icon(Iconsax.clock, size: 20, color: Colors.grey),
+                      const SizedBox(width: 5),
+
+                      Text(
+                        "${widget.documentSnapshot['time']} Min",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
                     ],
-                  )
                   ),
-                  
-              ],
-            )
+                  SizedBox(height: 10),
+                  // for rating
+                  Row(
+                    children: [
+                      Icon(Iconsax.star1, color: Colors.amberAccent),
+                      SizedBox(width: 5),
+                      Text(
+                        widget.documentSnapshot['rate'],
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text("/5"),
+                      SizedBox(width: 5),
+                      Text(
+                        "${widget.documentSnapshot['reviews'.toString()]} (Reviews)",
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Ingredients",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 10),
+                          Text(
+                            "How many servings?",
+                            style: TextStyle(fontSize: 14, color: Colors.grey),
+                          ),
+                        ],
+                      ),
+                      Spacer(),
+
+                      
+                    ],
+                  ),
+                  SizedBox(height: 10),
+
+                  //lsit of ingredients
+                  Column(
+                    children: [
+                      Row(
+                        children: [
+                          //ingredients images
+                          Column(
+                            children: widget
+                                .documentSnapshot['ingredientsImage']
+                                .map<Widget>(
+                                  (imageUrl) => Container(
+                                    height: 60,
+                                    width: 60,
+                                    margin: EdgeInsets.only(bottom: 10),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20),
+                                      image: DecorationImage(
+                                        fit: BoxFit.cover,
+                                        image: NetworkImage(imageUrl),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+
+                          SizedBox(width: 20),
+                          // ingreadients name
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: widget
+                                .documentSnapshot['ingredientsName']
+                                .map<Widget>(
+                                  (ingredient) => SizedBox(
+                                    height: 60,
+                                    child: Center(
+                                      child: Text(
+                                        ingredient,
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.grey.shade400
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                )
+                                .toList(),
+                          ),
+                          Spacer(),
+                          // ingredient amount
+                          Column(
+                            
+                            children: quantityProvider.updateIngredientAmounts
+                                .map<Widget>((amount) => SizedBox(
+                                    height: 60,
+                                    child: Center(
+                                      child: Text(
+                                        "${amount}gm",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.grey.shade400
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                )
+                                .toList(),
+                          ),
+                          SizedBox(height: 40 ,)
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  FloatingActionButton StartCookingAndFavoriteButton(FavoriteProvider Provider) {
+  FloatingActionButton StartCookingAndFavoriteButton(
+    FavoriteProvider Provider,
+  ) {
     return FloatingActionButton.extended(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -87,24 +292,21 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           IconButton(
             style: IconButton.styleFrom(
               shape: CircleBorder(
-                side: BorderSide(
-                color: Colors.grey.shade300,
-                width: 2),
+                side: BorderSide(color: Colors.grey.shade300, width: 2),
               ),
-            ), 
+            ),
             onPressed: () {
               Provider.toggleFavorite(widget.documentSnapshot);
             },
             icon: Icon(
               Provider.isExist(widget.documentSnapshot)
-              ?Iconsax.heart5 
-              :Iconsax.heart,
+                  ? Iconsax.heart5
+                  : Iconsax.heart,
               color: Provider.isExist(widget.documentSnapshot)
-              ? Colors.red 
-              : Colors.black,
+                  ? Colors.red
+                  : Colors.black,
               size: 20,
-              
-              ),
+            ),
           ),
         ],
       ),

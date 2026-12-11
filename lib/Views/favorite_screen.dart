@@ -94,7 +94,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                     Row(
                                       children: [
                                         const Icon(
-                                          Iconsax.flash_1,
+                                          Iconsax.flash_11,
                                           size: 16,
                                           color: Colors.grey,
                                         ),

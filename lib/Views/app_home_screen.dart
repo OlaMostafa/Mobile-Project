@@ -183,7 +183,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
 
   Widget headerPart() {
     return Text(
-      'What are you \ncooking today?',
+      'What are you\ncooking today?',
       style: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.bold,
